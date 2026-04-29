@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.StyleDao">
+    <!-- 查询所有风格 -->
+    <select id="selectAll" resultType="com.zjp.entity.Style">
+    SELECT * FROM t_styles_zjp
+    ORDER BY createdTime_zjp DESC
+</select>
+
+    <insert id="addStyle" parameterType="com.zjp.entity.Style">
+        insert into t_styles_zjp(styleName_zjp,description_zjp,createdTime_zjp)
+        values (#{styleName_zjp},#{description_zjp},#{createdTime_zjp})
+    </insert>
+    <update id="updateStyle" parameterType="com.zjp.entity.Style">
+        UPDATE t_styles_zjp SET styleName_zjp = #{styleName_zjp},description_zjp = #{description_zjp},
+            createdTime_zjp = #{createdTime_zjp} WHERE styleId_zjp = #{styleId_zjp}
+    </update>
+    <delete id="deleteStyle" parameterType="long">
+ DELETE FROM t_styles_zjp
+    WHERE styleId_zjp = #{styleId_zjp}
+</delete>
+
+</mapper>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.PhotosDao">
+    <insert id="addPhotos" parameterType="com.zjp.entity.OriginalPhotos">
+    INSERT INTO t_original_photos_zjp (
+        photoId_zjp,appointmentId_zjp,userId_zjp,merchantId_zjp,
+        fileUrl_zjp,status_zjp,createdTime_zjp
+    ) VALUES (
+        #{photoId_zjp}, #{appointmentId_zjp},#{userId_zjp},#{merchantId_zjp},
+        #{fileUrl_zjp},#{status_zjp},#{createdTime_zjp}
+    )
+</insert>
+
+    <select id="selectAllPhotosByMerchantId" resultType="com.zjp.entity.OriginalPhotos">
+    select * from t_original_photos_zjp
+    where merchantId_zjp = #{merchantId_zjp}
+
+</select>
+
+    <select id="selectAllPhotosByUserId" resultType="com.zjp.entity.OriginalPhotos">
+    select * from t_original_photos_zjp
+    where userId_zjp = #{userId_zjp}
+</select>
+
+    <select id="findByAppointmentId" parameterType="long" resultType="com.zjp.entity.OriginalPhotos">
+    SELECT
+        *
+    FROM
+        t_original_photos_zjp
+    WHERE
+        appointmentId_zjp = #{appointmentId}
+</select>
+
+    <update id="updatePhotos" parameterType="com.zjp.entity.OriginalPhotos">
+    UPDATE t_original_photos_zjp SET
+        fileUrl_zjp = #{fileUrl_zjp},
+        status_zjp = #{status_zjp},
+        createdTime_zjp = #{createdTime_zjp}
+    WHERE
+        photoId_zjp = #{photoId_zjp}
+</update>
+
+    <insert id="insertSelection" parameterType="com.zjp.entity.SelectPhotos">
+        INSERT INTO t_photo_selections_zjp
+        (appointmentId_zjp, userId_zjp, merchantId_zjp, originalPhotos_zjp,retouchedPhotos_zjp,extraFee_zjp,content_zjp)
+        VALUES
+        (#{appointmentId_zjp}, #{userId_zjp}, #{merchantId_zjp}, #{originalPhotos_zjp}, #{retouchedPhotos_zjp}, #{extraFee_zjp}, #{content_zjp})
+    </insert>
+
+    <select id="getSelectionByAppointmentId" resultType="com.zjp.entity.SelectPhotos">
+        SELECT
+        *
+        FROM t_photo_selections_zjp
+        WHERE appointmentId_zjp = #{appointmentId_zjp}
+    </select>
+
+    <update id="updateSelection" parameterType="Long">
+        UPDATE t_photo_selections_zjp SET
+            originalPhotos_zjp = #{originalPhotos_zjp},
+            retouchedPhotos_zjp = #{retouchedPhotos_zjp},
+            extraFee_zjp = #{extraFee_zjp},
+             content_zjp = #{content_zjp}
+        WHERE selectionId_zjp = #{selectionId_zjp}
+    </update>
+
+    <select id="getAllSelectionsByUserId" resultType="com.zjp.entity.SelectPhotos">
+    SELECT * FROM t_photo_selections_zjp WHERE userId_zjp = #{userId_zjp}
+</select>
+
+    <select id="getAllSelectionsByMerchantId" resultType="com.zjp.entity.SelectPhotos">
+    SELECT * FROM t_photo_selections_zjp WHERE merchantId_zjp = #{merchantId_zjp}
+</select>
+
+    <insert id="saveFinalPhoto" parameterType="com.zjp.entity.FinalPhotos">
+        INSERT INTO t_final_photos_zjp
+        (appointmentId_zjp, userId_zjp, merchantId_zjp, fileUrl_zjp)
+        VALUES
+        (#{appointmentId_zjp}, #{userId_zjp}, #{merchantId_zjp}, #{fileUrl_zjp})
+    </insert>
+
+    <select id="getFinalPhotosByMerchantId" parameterType="long" resultType="com.zjp.entity.FinalPhotos">
+        select * from t_final_photos_zjp where merchantId_zjp = #{merchantId_zjp}
+    </select>
+
+    <select id="getFinalPhotosByUserId" parameterType="long" resultType="com.zjp.entity.FinalPhotos">
+        select * from t_final_photos_zjp where userId_zjp = #{userId_zjp}
+    </select>
+
+    <select id="getFinalPhotoById" parameterType="long" resultType="com.zjp.entity.FinalPhotos">
+        select * from t_final_photos_zjp where finalPhotoId_zjp = #{finalPhotoId_zjp}
+    </select>
+
+    <update id="markAsConfirmed" parameterType="long">
+        update t_final_photos_zjp set isConfirmed_zjp=true where finalPhotoId_zjp = #{finalPhotoId_zjp}
+    </update>
+</mapper>

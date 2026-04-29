@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.ReviewsDao">
+    <select id="getReviewByAppointmentId" parameterType="long" resultType="com.zjp.entity.Reviews">
+    SELECT * FROM t_reviews_zjp
+    WHERE appointmentId_zjp = #{appointmentId_zjp}
+</select>
+
+    <insert id="saveReview" parameterType="com.zjp.entity.Reviews">
+    INSERT INTO t_reviews_zjp (
+        appointmentId_zjp, userId_zjp, userType_zjp,
+        packageId_zjp, parentId_zjp, rating_zjp,
+        content_zjp, photos_zjp
+    ) VALUES (
+        #{appointmentId_zjp}, #{userId_zjp}, #{userType_zjp},
+        #{packageId_zjp}, #{parentId_zjp}, #{rating_zjp},#{content_zjp},#{photos_zjp}
+    )
+</insert>
+
+    <select id="getReviewByPackegId" parameterType="long" resultType="com.zjp.entity.Reviews">
+    SELECT
+        r.*,
+        u.userName_zjp AS userName_zjp,
+        u.avatarUrl_zjp AS userAvatar
+    FROM t_reviews_zjp r
+    JOIN t_user_zjp u ON r.userId_zjp = u.userId_zjp
+    WHERE r.packageId_zjp = #{packageId}
+      AND r.status_zjp = 1
+    ORDER BY r.createdTime_zjp DESC
+</select>
+
+    <select id="getReviewById" resultType="com.zjp.entity.Reviews">
+        select * from t_reviews_zjp where parentId_zjp=#{parentId_zjp}
+    </select>
+
+    <select id="getReplyByParentIdAndMerchant" resultType="com.zjp.entity.Reviews">
+        select * from  t_reviews_zjp where parentId_zjp=#{parentId_zjp} and userId_zjp=#{userId_zjp}
+    </select>
+</mapper>

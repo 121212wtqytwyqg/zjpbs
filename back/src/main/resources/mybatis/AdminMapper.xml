@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.AdminDao">
+    <select id="selectAdminByAdminNameAndPwd" parameterType="com.zjp.entity.Admin" resultType="com.zjp.entity.Admin">
+    select * from t_admin_zjp where adminName_zjp=#{adminName_zjp} and password_zjp=#{password_zjp}
+</select>
+
+    <select id="selectAllMerchant" resultType="com.zjp.entity.Merchant">
+    select * from t_merchant_zjp
+</select>
+
+    <update id="updateMerchantStatus">
+    UPDATE t_merchant_zjp
+    SET status_zjp = #{status_zjp},
+    reason_zjp=#{reason_zjp}
+    WHERE merchantId_zjp = #{merchantId_zjp}
+</update>
+
+    <select id="selectAdminByName" resultType="com.zjp.entity.Admin">
+    select * from t_admin_zjp where adminName_zjp = #{adminName_zjp}
+</select>
+
+</mapper>

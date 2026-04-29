@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.CreditDao">
+    <insert id="addCredits" parameterType="com.zjp.entity.Credits">
+    INSERT INTO t_credits_zjp (
+        appointmentId_zjp, userId_zjp, merchantId_zjp,
+        paymentType_zjp,creditsType_zjp,amount_zjp, reason_zjp
+    ) VALUES (
+        #{appointmentId_zjp}, #{userId_zjp}, #{merchantId_zjp},
+        #{paymentType_zjp}, #{creditsType_zjp}, #{amount_zjp}, #{reason_zjp}
+    )
+</insert>
+
+    <update id="updateUserCredit" parameterType="com.zjp.entity.User">
+        update t_user_zjp set credit_zjp=#{credit_zjp} where userId_zjp=#{userId_zjp}
+    </update>
+
+    <update id="updateMerchantCredit" parameterType="com.zjp.entity.Merchant">
+        update t_merchant_zjp set credit_zjp=#{credit_zjp} where merchantId_zjp=#{merchantId_zjp}
+    </update>
+
+    <select id="selectCreditsByMerchantId" parameterType="long" resultType="com.zjp.entity.Credits">
+    SELECT *
+    FROM t_credits_zjp
+    WHERE merchantId_zjp = #{merchantId_zjp}
+    ORDER BY createdTime_zjp DESC
+</select>
+
+    <select id="selectCreditsByUserId" parameterType="long" resultType="com.zjp.entity.Credits">
+    SELECT *
+    FROM t_credits_zjp
+    WHERE userId_zjp = #{userId_zjp}
+    ORDER BY createdTime_zjp DESC
+</select>
+
+    <select id="getDepositAppointmentsByMerchant" parameterType="long" resultType="double">
+    SELECT COALESCE(SUM(depositAmount_zjp), 0.0)
+    FROM t_appointments_zjp
+    WHERE merchantId_zjp = #{merchantId_zjp}
+      AND status_zjp IN ('待确认', '待到达')
+</select>
+</mapper>

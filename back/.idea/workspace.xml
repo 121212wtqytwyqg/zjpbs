@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="back:war exploded" />
+    </artifacts-to-build>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="41072ce3-a0c7-40f0-a0a2-719939dc0826" name="Default Changelist" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FavoritesManager">
+    <favorites_list name="back" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="FxmlFile" />
+        <option value="Interface" />
+        <option value="Class" />
+        <option value="Jsp File" />
+      </list>
+    </option>
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/jsp/SelectPhotos.jsp" root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="LogFilters">
+    <option name="FILTER_ERRORS" value="false" />
+    <option name="FILTER_WARNINGS" value="false" />
+    <option name="FILTER_INFO" value="true" />
+    <option name="FILTER_DEBUG" value="true" />
+    <option name="CUSTOM_FILTER" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="localRepository" value="D:\Work\Important\apache-maven-3.6.3\repository" />
+        <option name="mavenHome" value="$PROJECT_DIR$/../../apache-maven-3.6.3" />
+        <option name="userSettingsFile" value="D:\Work\Important\apache-maven-3.6.3\conf\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+    <option name="importingSettings">
+      <MavenImportingSettings>
+        <option name="importAutomatically" value="true" />
+      </MavenImportingSettings>
+    </option>
+  </component>
+  <component name="ProjectId" id="2y59aI9ERWtxmlhPuj26eYAj0dc" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showExcludedFiles" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="aspect.path.notification.shown" value="true" />
+    <property name="last_opened_file_path" value="D:/Idea/JavaWeb/Shopping (2)" />
+    <property name="project.structure.last.edited" value="Modules" />
+    <property name="project.structure.proportion" value="0.15" />
+    <property name="project.structure.side.proportion" value="0.2" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Work\Important\Booking\back\src\main\webapp\img" />
+      <recent name="D:\Work\Important\Booking\back\src\main\webapp\js" />
+      <recent name="D:\Work\Important\Booking\back\src\main\webapp\num" />
+      <recent name="D:\Work\Important\Booking\back\src\main\webapp\WEB-INF" />
+      <recent name="D:\Work\Important\Booking\back\src\main\webapp" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.zjp.utils" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Work\Important\Booking\back\src\main\webapp" />
+      <recent name="D:\Work\Important\Booking\back\src\main\webapp\WEB-INF\jsp" />
+      <recent name="D:\Work\Important\Booking\back\src\main\resources" />
+      <recent name="D:\Work\Important\Booking\back\src\main\java" />
+      <recent name="D:\Work\Important\Booking\back\src\main" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Tomcat Server.Tomcat 8.0.8.5.6">
+    <configuration name="Tomcat 8.0.8.5.6" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 8.0.8.5.6" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
+      <option name="UPDATING_POLICY" value="restart-server" />
+      <deployment>
+        <artifact name="back:war exploded">
+          <settings>
+            <option name="CONTEXT_PATH" value="/" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="Unnamed_back_2" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <RunnerSettings RunnerId="Debug">
+        <option name="DEBUG_PORT" value="58515" />
+      </RunnerSettings>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="back:war exploded" />
+        </option>
+      </method>
+    </configuration>
+    <configuration name="Tomcat 8.0.8.5.61" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 8.0.8.5.61" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
+      <option name="UPDATING_POLICY" value="restart-server" />
+      <deployment>
+        <artifact name="back:war exploded">
+          <settings>
+            <option name="CONTEXT_PATH" value="/" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="Unnamed_back_3" />
+        <option name="HTTP_PORT" value="8099" />
+        <option name="JNDI_PORT" value="1100" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <RunnerSettings RunnerId="Debug">
+        <option name="DEBUG_PORT" value="50558" />
+      </RunnerSettings>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="back:war exploded" />
+        </option>
+      </method>
+    </configuration>
+    <configuration name="UploadOriginalPhotos.jsp (1)" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" temporary="true" APPLICATION_SERVER_NAME="Tomcat 8.0.8.5.61" ALTERNATIVE_JRE_ENABLED="false">
+      <option name="OPEN_IN_BROWSER_URL" value="http://localhost:8080/WEB-INF/jsp/UploadOriginalPhotos.jsp" />
+      <deployment>
+        <artifact name="back:war">
+          <settings>
+            <option name="CONTEXT_PATH" value="/back_war" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="UploadOriginalPhotos_jsp_(1)_back" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="back:war" />
+        </option>
+      </method>
+    </configuration>
+    <configuration name="UploadOriginalPhotos.jsp (2)" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" temporary="true" APPLICATION_SERVER_NAME="Tomcat 8.0.8.5.61" ALTERNATIVE_JRE_ENABLED="false">
+      <option name="OPEN_IN_BROWSER_URL" value="http://localhost:8080/WEB-INF/jsp/UploadOriginalPhotos.jsp" />
+      <deployment>
+        <artifact name="back:war">
+          <settings>
+            <option name="CONTEXT_PATH" value="/back_war" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="UploadOriginalPhotos_jsp_(2)_back" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="back:war" />
+        </option>
+      </method>
+    </configuration>
+    <configuration name="UploadOriginalPhotos.jsp" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" temporary="true" APPLICATION_SERVER_NAME="Tomcat 8.0.8.5.61" ALTERNATIVE_JRE_ENABLED="false">
+      <option name="OPEN_IN_BROWSER_URL" value="http://localhost:8080/WEB-INF/jsp/UploadOriginalPhotos.jsp" />
+      <deployment>
+        <artifact name="back:war">
+          <settings>
+            <option name="CONTEXT_PATH" value="/back_war" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="UploadOriginalPhotos_jsp_back" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="back:war" />
+        </option>
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Tomcat Server.Tomcat 8.0.8.5.6" />
+      <item itemvalue="Tomcat Server.Tomcat 8.0.8.5.61" />
+      <item itemvalue="Tomcat Server.UploadOriginalPhotos.jsp" />
+      <item itemvalue="Tomcat Server.UploadOriginalPhotos.jsp (1)" />
+      <item itemvalue="Tomcat Server.UploadOriginalPhotos.jsp (2)" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Tomcat Server.UploadOriginalPhotos.jsp (2)" />
+        <item itemvalue="Tomcat Server.UploadOriginalPhotos.jsp (1)" />
+        <item itemvalue="Tomcat Server.UploadOriginalPhotos.jsp" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="ServiceViewManager">
+    <option name="viewStates">
+      <list>
+        <serviceView>
+          <option name="contentProportion" value="0.13157895" />
+          <treeState>
+            <expand>
+              <path>
+                <item name="services root" type="e789fda9:ObjectUtils$Sentinel" />
+                <item name="Tomcat Server" type="7427dc5b:ServiceModel$ServiceGroupNode" />
+              </path>
+              <path>
+                <item name="services root" type="e789fda9:ObjectUtils$Sentinel" />
+                <item name="Tomcat Server" type="7427dc5b:ServiceModel$ServiceGroupNode" />
+                <item name="Finished" type="7427dc5b:ServiceModel$ServiceGroupNode" />
+              </path>
+            </expand>
+            <select />
+          </treeState>
+        </serviceView>
+      </list>
+    </option>
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="41072ce3-a0c7-40f0-a0a2-719939dc0826" name="Default Changelist" comment="" />
+      <created>1749113628186</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1749113628186</updated>
+      <workItem from="1749113630518" duration="6411000" />
+      <workItem from="1749184484445" duration="24178000" />
+      <workItem from="1749221059956" duration="3144000" />
+      <workItem from="1749268715168" duration="16284000" />
+      <workItem from="1749350674279" duration="16384000" />
+      <workItem from="1749428790193" duration="24734000" />
+      <workItem from="1749514564177" duration="27393000" />
+      <workItem from="1749609549451" duration="21814000" />
+      <workItem from="1749644628976" duration="3727000" />
+      <workItem from="1749707724185" duration="17378000" />
+      <workItem from="1749877936985" duration="8228000" />
+      <workItem from="1749953927364" duration="8117000" />
+      <workItem from="1749965032799" duration="19275000" />
+      <workItem from="1750041405217" duration="33929000" />
+      <workItem from="1750119565226" duration="19337000" />
+      <workItem from="1750145016973" duration="37851000" />
+      <workItem from="1750205929101" duration="7654000" />
+      <workItem from="1750292265505" duration="11325000" />
+      <workItem from="1750569138922" duration="1713000" />
+      <workItem from="1751896014119" duration="4662000" />
+      <workItem from="1751979655220" duration="2874000" />
+      <workItem from="1752067801430" duration="6338000" />
+      <workItem from="1752154696881" duration="4061000" />
+      <workItem from="1752238321091" duration="5658000" />
+      <workItem from="1752328122233" duration="5107000" />
+      <workItem from="1752498033573" duration="6010000" />
+      <workItem from="1752585226211" duration="6306000" />
+      <workItem from="1752673028164" duration="2592000" />
+      <workItem from="1752842159762" duration="8536000" />
+      <workItem from="1753104066127" duration="5587000" />
+      <workItem from="1753192483545" duration="5244000" />
+      <workItem from="1753363585646" duration="6367000" />
+      <workItem from="1753535978021" duration="3099000" />
+      <workItem from="1753597974896" duration="14735000" />
+      <workItem from="1753949074960" duration="2889000" />
+      <workItem from="1753962033383" duration="5226000" />
+      <workItem from="1754571387351" duration="5061000" />
+      <workItem from="1754658610718" duration="2311000" />
+      <workItem from="1754745122834" duration="2193000" />
+      <workItem from="1755177228940" duration="6110000" />
+      <workItem from="1755263589865" duration="4355000" />
+      <workItem from="1755436424616" duration="2482000" />
+      <workItem from="1755610340301" duration="1589000" />
+      <workItem from="1756520722117" duration="4972000" />
+      <workItem from="1756526502181" duration="20694000" />
+      <workItem from="1756731284445" duration="2826000" />
+      <workItem from="1756781925981" duration="9684000" />
+      <workItem from="1757045161564" duration="7770000" />
+      <workItem from="1757132594461" duration="12991000" />
+      <workItem from="1757210253313" duration="26765000" />
+      <workItem from="1757300833260" duration="4884000" />
+      <workItem from="1757376890702" duration="2094000" />
+      <workItem from="1757469024686" duration="1076000" />
+      <workItem from="1757558477639" duration="44848000" />
+      <workItem from="1757905758492" duration="35000" />
+      <workItem from="1757905825099" duration="603000" />
+      <workItem from="1757907850297" duration="15613000" />
+      <workItem from="1757982390926" duration="33408000" />
+      <workItem from="1758088998652" duration="9847000" />
+      <workItem from="1758177584875" duration="19432000" />
+      <workItem from="1758431139530" duration="31383000" />
+      <workItem from="1758509242465" duration="24049000" />
+      <workItem from="1758599611925" duration="20241000" />
+      <workItem from="1758681615639" duration="11741000" />
+      <workItem from="1758771901241" duration="11564000" />
+      <workItem from="1758810519095" duration="1531000" />
+      <workItem from="1758845863592" duration="24641000" />
+      <workItem from="1758938866142" duration="27643000" />
+      <workItem from="1759841586737" duration="6323000" />
+      <workItem from="1759890846057" duration="29111000" />
+      <workItem from="1759969219426" duration="34957000" />
+      <workItem from="1760055934673" duration="26694000" />
+      <workItem from="1760147627538" duration="40439000" />
+      <workItem from="1760233417104" duration="48275000" />
+      <workItem from="1760319833307" duration="30620000" />
+      <workItem from="1760401113995" duration="39020000" />
+      <workItem from="1761047299920" duration="8740000" />
+      <workItem from="1761115096541" duration="25525000" />
+      <workItem from="1761199274509" duration="1346000" />
+      <workItem from="1761201940692" duration="599000" />
+      <workItem from="1761728703534" duration="625000" />
+      <workItem from="1762093742537" duration="641000" />
+      <workItem from="1762217893774" duration="3842000" />
+      <workItem from="1762302971922" duration="10078000" />
+      <workItem from="1762350107740" duration="1846000" />
+      <workItem from="1762411973773" duration="4462000" />
+      <workItem from="1762478328751" duration="607000" />
+      <workItem from="1762495072400" duration="1678000" />
+      <workItem from="1762512389312" duration="744000" />
+      <workItem from="1762517356456" duration="40938000" />
+      <workItem from="1762648856646" duration="2727000" />
+      <workItem from="1762946004951" duration="5341000" />
+      <workItem from="1763080012079" duration="6448000" />
+      <workItem from="1763270176358" duration="2682000" />
+      <workItem from="1763283152830" duration="6090000" />
+      <workItem from="1763351460441" duration="398000" />
+      <workItem from="1763351874259" duration="1037000" />
+      <workItem from="1763366445230" duration="1092000" />
+      <workItem from="1763532073583" duration="867000" />
+      <workItem from="1763534249278" duration="13220000" />
+      <workItem from="1763624179413" duration="2388000" />
+      <workItem from="1763631260615" duration="860000" />
+      <workItem from="1764144798956" duration="1686000" />
+      <workItem from="1764418029306" duration="1754000" />
+      <workItem from="1764827732760" duration="10987000" />
+      <workItem from="1764999912612" duration="6313000" />
+      <workItem from="1765346315127" duration="487000" />
+      <workItem from="1765947536101" duration="1732000" />
+      <workItem from="1766039432679" duration="13156000" />
+      <workItem from="1766318437075" duration="1602000" />
+      <workItem from="1766555545124" duration="12816000" />
+      <workItem from="1766896391612" duration="12985000" />
+      <workItem from="1767336574193" duration="12232000" />
+      <workItem from="1767853790658" duration="1915000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="1" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="821" y="109" key="#com.intellij.ide.util.MemberChooser" timestamp="1767260653620">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state x="821" y="109" key="#com.intellij.ide.util.MemberChooser/0.0.1707.1019@0.0.1707.1019" timestamp="1767260653620" />
+    <state x="634" y="268" key="FileChooserDialogImpl" timestamp="1762570187812">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state x="634" y="268" key="FileChooserDialogImpl/0.0.1707.1019@0.0.1707.1019" timestamp="1762570187812" />
+    <state width="1418" height="315" key="GridCell.Tab.0.bottom" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.0.bottom/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.0.center" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.0.center/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.0.left" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.0.left/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.0.right" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.0.right/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.1.bottom" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.1.bottom/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.1.center" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.1.center/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.1.left" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.1.left/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.1.right" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.1.right/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.2.bottom" timestamp="1770025667207">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.2.bottom/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667207" />
+    <state width="1418" height="315" key="GridCell.Tab.2.center" timestamp="1770025667207">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.2.center/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667207" />
+    <state width="1418" height="315" key="GridCell.Tab.2.left" timestamp="1770025667206">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.2.left/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667206" />
+    <state width="1418" height="315" key="GridCell.Tab.2.right" timestamp="1770025667207">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="315" key="GridCell.Tab.2.right/0.0.1707.1019@0.0.1707.1019" timestamp="1770025667207" />
+    <state width="1418" height="201" key="GridCell.Tab.3.bottom" timestamp="1763304500704">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="201" key="GridCell.Tab.3.bottom/0.0.1707.1019@0.0.1707.1019" timestamp="1763304500704" />
+    <state width="1418" height="201" key="GridCell.Tab.3.center" timestamp="1763304500704">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="201" key="GridCell.Tab.3.center/0.0.1707.1019@0.0.1707.1019" timestamp="1763304500704" />
+    <state width="1418" height="201" key="GridCell.Tab.3.left" timestamp="1763304500703">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="201" key="GridCell.Tab.3.left/0.0.1707.1019@0.0.1707.1019" timestamp="1763304500703" />
+    <state width="1418" height="201" key="GridCell.Tab.3.right" timestamp="1763304500704">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state width="1418" height="201" key="GridCell.Tab.3.right/0.0.1707.1019@0.0.1707.1019" timestamp="1763304500704" />
+    <state x="317" y="175" key="SettingsEditor" timestamp="1764418642129">
+      <screen x="0" y="0" width="1707" height="1019" />
+    </state>
+    <state x="317" y="175" key="SettingsEditor/0.0.1707.1019@0.0.1707.1019" timestamp="1764418642129" />
+  </component>
+</project>

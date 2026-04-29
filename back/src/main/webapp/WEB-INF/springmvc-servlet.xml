@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/aop
+        http://www.springframework.org/schema/aop/spring-aop.xsd
+        http://www.springframework.org/schema/tx
+        http://www.springframework.org/schema/tx/spring-tx.xsd
+         http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/mvc
+        http://www.springframework.org/schema/mvc/spring-mvc.xsd
+        ">
+    <context:component-scan base-package="com.zjp"/>
+    <mvc:annotation-driven/>
+    <mvc:resources mapping="/num/**" location="/num/"/>
+    <mvc:resources mapping="/js/**" location="/js/"/>
+    <mvc:resources mapping="/img/**" location="/img/"/>
+    <mvc:resources mapping="/avatarUrl/user/**" location="file:d:/upload/avatarUrl/user/"/>
+    <mvc:resources mapping="/avatarUrl/mercahnt/**" location="file:d:/upload/avatarUrl/mercahnt/"/>
+    <mvc:resources mapping="/sampleImages/**" location="file:d:/upload/sampleImages/"/>
+    <mvc:resources mapping="/originalPhotos/**" location="file:d:/upload/originalPhotos/"/>
+    <mvc:resources mapping="/selectPhotos/originalPhotos/**" location="file:d:/upload/selectPhotos/originalPhotos/"/>
+    <mvc:resources mapping="/selectPhotos/retouchedPhotos/**" location="file:d:/upload/selectPhotos/retouchedPhotos/"/>
+    <mvc:resources mapping="/retouchedPhotos/**" location="file:d:/upload/retouchedPhotos/"/>
+    <mvc:resources mapping="/license/**" location="file:d:/upload/license/"/>
+    <mvc:resources mapping="/messages/**" location="file:d:/upload/messages/"/>
+    <mvc:resources mapping="/QRcode/**" location="file:d:/upload/QRcode/"/>
+    <mvc:resources mapping="/finalFile/**" location="file:d:/upload/finalFile/"/>
+    <mvc:resources mapping="/reviewPhotos/**" location="file:d:/upload/reviewPhotos/"/>
+<!--    配置视图解析器-->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver"
+          id="internalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/jsp/"/>
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+   <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+       <property name="defaultEncoding" value="UTF-8"/>
+       <property name="maxUploadSize" value="50000000"/>
+       <property name="uploadTempDir" value="fileUpload/temp"/>
+     </bean>
+</beans>
+

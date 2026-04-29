@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zjp.dao.AppointmentDao">
+    <insert id="addAppointment" parameterType="com.zjp.entity.Appointment" useGeneratedKeys="true" keyProperty="appointmentId_zjp">
+        insert into t_appointments_zjp (userId_zjp,packageId_zjp,merchantId_zjp,
+        scene_zjp,address_zjp,appointmentTime_zjp,depositAmount_zjp,
+        totalAmount_zjp,createdTime_zjp,specialRequests_zjp)
+        values (#{userId_zjp},#{packageId_zjp},#{merchantId_zjp},
+        #{scene_zjp},#{address_zjp},#{appointmentTime_zjp},
+        #{depositAmount_zjp},#{totalAmount_zjp},#{createdTime_zjp}
+        ,#{specialRequests_zjp})
+    </insert>
+
+<select id="selectByUserId" parameterType="long" resultType="com.zjp.entity.Appointment">
+    select *from t_appointments_zjp where appointmentId_zjp=#{appointmentId_zjp}
+</select>
+
+    <select id="selectAppointmentByUserId" parameterType="long" resultType="com.zjp.entity.Appointment">
+        SELECT a.*
+        FROM t_appointments_zjp a
+        JOIN t_user_zjp u ON a.userId_zjp = u.userId_zjp
+        WHERE a.userId_zjp = #{userId_zjp}
+        ORDER BY
+        CASE a.status_zjp
+            WHEN '待确认' THEN 1
+            WHEN '已确认' THEN 2
+            WHEN '待到达' THEN 3
+            WHEN '已到达' THEN 4
+            WHEN '待完成' THEN 5
+            WHEN '已完成' THEN 6
+            WHEN '未到达' THEN 7
+            WHEN '已取消' THEN 8
+            ELSE 9
+        END ASC,
+        ABS(TIMESTAMPDIFF(SECOND, NOW(), a.appointmentTime_zjp)) ASC
+    </select>
+
+    <select id="selectAppointmentByMerchantId" resultType="com.zjp.entity.Appointment">
+        SELECT a.*
+        FROM t_appointments_zjp a
+        JOIN t_merchant_zjp m ON a.merchantId_zjp = m.merchantId_zjp
+        WHERE a.merchantId_zjp = #{merchantId_zjp}
+         ORDER BY
+        CASE a.status_zjp
+            WHEN '待确认' THEN 1
+            WHEN '已确认' THEN 2
+            WHEN '待到达' THEN 3
+            WHEN '已到达' THEN 4
+            WHEN '待完成' THEN 5
+            WHEN '已完成' THEN 6
+            WHEN '未到达' THEN 7
+            WHEN '已取消' THEN 8
+            ELSE 9
+        END ASC,
+        ABS(TIMESTAMPDIFF(SECOND, NOW(), a.appointmentTime_zjp)) ASC
+    </select>
+
+    <update id="cancelAppointment" parameterType="map">
+    UPDATE t_appointments_zjp
+    SET
+        reason_zjp = #{cancelReason},
+        status_zjp = '已取消'
+    WHERE
+        appointmentId_zjp = #{appointmentId}
+        AND status_zjp IN ('待确认', '待到达')
+</update>
+
+    <update id="updateAppointmentStatus" parameterType="map">
+         UPDATE t_appointments_zjp
+    SET
+        status_zjp = #{status}
+    WHERE
+        appointmentId_zjp = #{appointmentId}
+    </update>
+
+    <select id="selectAppointmentByUserIdAndStatus" resultType="com.zjp.entity.Appointment">
+    SELECT
+        a.*
+    FROM
+        t_appointments_zjp a
+    JOIN
+        t_user_zjp u ON a.userId_zjp = u.userId_zjp
+    WHERE
+        a.userId_zjp = #{userId_zjp}
+         AND a.status_zjp != '待确认'
+    ORDER BY
+        a.appointmentTime_zjp DESC
+</select>
+
+    <select id="selectAppointmentByMerchantIdAndStatus" resultType="com.zjp.entity.Appointment">
+    SELECT
+        a.*
+    FROM
+        t_appointments_zjp a
+    JOIN
+        t_merchant_zjp m ON a.merchantId_zjp = m.merchantId_zjp
+    WHERE
+        a.merchantId_zjp = #{merchantId_zjp}
+        AND (a.status_zjp = '待完成' OR a.status_zjp = '已完成')
+    ORDER BY
+        a.appointmentTime_zjp DESC
+</select>
+
+    <select id="selectAppointmentByMerchantIdAndStatus2" resultType="com.zjp.entity.Appointment">
+    SELECT
+        a.*
+    FROM
+        t_appointments_zjp a
+    JOIN
+        t_original_photos_zjp p ON a.appointmentId_zjp = p.appointmentId_zjp
+    WHERE
+        a.merchantId_zjp = #{merchantId_zjp}
+        AND p.status_zjp = '已选片'
+        AND a.paymentStatus_zjp = '已支付'
+    ORDER BY
+        a.appointmentTime_zjp DESC
+</select>
+
+    <select id="selectAppointmentByMerchantIdAndStatus3" resultType="com.zjp.entity.Appointment">
+    SELECT
+        a.*
+    FROM
+        t_appointments_zjp a
+    JOIN
+        t_original_photos_zjp p ON a.appointmentId_zjp = p.appointmentId_zjp
+    WHERE
+        a.merchantId_zjp = #{merchantId_zjp}
+        AND p.status_zjp = '已选片'
+    ORDER BY
+        a.appointmentTime_zjp DESC
+</select>
+
+    <select id="selectAppointmentByUserIdAndStatus2" resultType="com.zjp.entity.Appointment">
+    SELECT DISTINCT
+        a.*
+    FROM
+        t_appointments_zjp a
+    INNER JOIN
+        t_original_photos_zjp p ON a.appointmentId_zjp = p.appointmentId_zjp
+    WHERE
+        a.userId_zjp = #{userId_zjp}
+        AND (
+            a.status_zjp = '待完成'
+            OR p.status_zjp IN ('待选片', '已选片','待上传')
+        )
+    ORDER BY
+        a.appointmentTime_zjp DESC
+</select>
+
+    <select id="selectAppointmentByUserIdAndStatus3" resultType="com.zjp.entity.Appointment">
+    SELECT
+        a.*
+    FROM
+        t_appointments_zjp a
+    JOIN
+        t_original_photos_zjp p ON a.appointmentId_zjp = p.appointmentId_zjp
+    WHERE
+         a.userId_zjp = #{userId_zjp}
+           and p.status_zjp = '已选片'
+    ORDER BY
+        a.appointmentTime_zjp DESC
+</select>
+
+    <select id="getAppointmentById" parameterType="long" resultType="com.zjp.entity.Appointment">
+    select *from t_appointments_zjp where appointmentId_zjp=#{appointmentId_zjp}
+</select>
+
+    <update id="updateQRCodePath" parameterType="com.zjp.entity.Appointment">
+         UPDATE t_appointments_zjp
+    SET
+        QRcode_zjp = #{QRcode_zjp}
+    WHERE
+        appointmentId_zjp = #{appointmentId_zjp}
+    </update>
+
+    <update id="updatePaymentStatus">
+         UPDATE t_appointments_zjp
+    SET
+        paymentStatus_zjp = #{paymentStatus_zjp}
+    WHERE
+        appointmentId_zjp = #{appointmentId_zjp}
+    </update>
+
+    <select id="findExpiredAppointments" resultType="com.zjp.entity.Appointment">
+    SELECT *
+    FROM t_appointments_zjp
+    WHERE status_zjp ='待确认'
+      AND appointmentTime_zjp &lt;= #{currentTime}
+      AND status_zjp != '已取消'
+</select>
+</mapper>

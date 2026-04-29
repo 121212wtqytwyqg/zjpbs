@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.PackageDao">
+    <!-- 添加套餐 -->
+    <insert id="addPackage" parameterType="com.zjp.entity.Package">
+    INSERT INTO t_packages_zjp (
+        merchantId_zjp, packageName_zjp, price_zjp,
+        shootingDuration_zjp, styleId_zjp, scene_zjp,
+        depositAmount_zjp, personCount_zjp, containsContent_zjp,
+       originalcount_zjp,retouched_zjp,extraOriginal_zjp,extraRetouched_zjp,
+        createdTime_zjp,sampleImages_zjp
+    ) VALUES (
+        #{merchantId_zjp}, #{packageName_zjp}, #{price_zjp},
+        #{shootingDuration_zjp}, #{styleId_zjp}, #{scene_zjp},#{depositAmount_zjp},
+        #{personCount_zjp}, #{containsContent_zjp},#{originalcount_zjp},#{retouched_zjp},#{extraOriginal_zjp},#{extraRetouched_zjp},
+        #{createdTime_zjp}, #{sampleImages_zjp}
+    )
+</insert>
+
+    <!-- 根据商家ID查询套餐列表 -->
+    <select id="selectByMerchantId" parameterType="long" resultType="com.zjp.entity.Package">
+        SELECT p.*
+        FROM
+            t_packages_zjp p
+        JOIN
+            t_merchant_zjp m ON p.merchantId_zjp = m.merchantId_zjp
+        WHERE
+            p.merchantId_zjp = #{merchantId_zjp}
+        ORDER BY
+            p.createdTime_zjp DESC
+    </select>
+
+    <!-- 更新套餐信息 -->
+    <update id="updatePackage" parameterType="com.zjp.entity.Package">
+        UPDATE t_packages_zjp SET
+            packageName_zjp = #{packageName_zjp},
+            price_zjp = #{price_zjp},
+            shootingDuration_zjp = #{shootingDuration_zjp},
+            styleId_zjp = #{styleId_zjp},
+            scene_zjp = #{scene_zjp},
+            depositAmount_zjp=#{depositAmount_zjp},
+            personCount_zjp = #{personCount_zjp},
+            containsContent_zjp = #{containsContent_zjp},
+            originalcount_zjp=#{originalcount_zjp},
+             retouched_zjp=#{retouched_zjp},
+              extraOriginal_zjp=#{extraOriginal_zjp},
+               extraRetouched_zjp=#{extraRetouched_zjp},
+            sampleImages_zjp = #{sampleImages_zjp}
+        WHERE
+            packageId_zjp = #{packageId_zjp}
+    </update>
+
+
+    <!-- 更新套餐状态 -->
+    <update id="updateStatus" parameterType="com.zjp.entity.Package">
+        UPDATE t_packages_zjp SET
+            status_zjp = #{status_zjp}
+        WHERE
+            packageId_zjp = #{packageId_zjp}
+    </update>
+
+    <select id="getPackageById" parameterType="long" resultType="com.zjp.entity.Package">
+        SELECT * FROM t_packages_zjp
+    WHERE packageId_zjp = #{packageId_zjp}
+    </select>
+
+    <select id="getPackagesByStyle" parameterType="long" resultType="com.zjp.entity.Package">
+        SELECT p.* FROM t_packages_zjp p
+        JOIN t_styles_zjp s ON s.styleId_zjp = p.styleId_zjp
+    WHERE p.styleId_zjp = #{styleId_zjp}
+    </select>
+
+    <select id="getAllPackages" resultType="com.zjp.entity.Package">
+        select * from t_packages_zjp where status_zjp='上架'
+    </select>
+
+    <select id="getPackagesByMerchantId" resultType="com.zjp.entity.Package">
+        select * from t_packages_zjp where status_zjp='上架' and merchantId_zjp = #{merchantId_zjp}
+    </select>
+
+    <select id="getFavoritesByUserId" resultType="com.zjp.entity.Favorites">
+        select * from t_favorites_zjp where userId_zjp = #{userId_zjp}
+    </select>
+
+    <select id="getFavoriteByUserAndPackage" resultType="com.zjp.entity.Favorites">
+        select * from t_favorites_zjp where userId_zjp = #{userId} and packageId_zjp = #{packageId}
+    </select>
+
+    <update id="updateFavorite" parameterType="com.zjp.entity.Favorites">
+        UPDATE t_favorites_zjp SET
+            status_zjp = #{status_zjp}
+            WHERE
+            packageId_zjp = #{packageId_zjp}
+    </update>
+
+    <insert id="addFavorite" parameterType="com.zjp.entity.Favorites">
+    INSERT INTO t_favorites_zjp (userId_zjp, packageId_zjp) VALUES (#{userId_zjp}, #{packageId_zjp})
+</insert>
+
+    <select id="getFavoritesByUserIdAndStatus" resultType="com.zjp.entity.Favorites">
+        select * from t_favorites_zjp where userId_zjp = #{userId_zjp} and status_zjp=1
+    </select>
+
+    <select id="getPackageByappointmentId" parameterType="long" resultType="com.zjp.entity.Package">
+        select p.* FROM
+    t_appointments_zjp a
+JOIN
+    t_packages_zjp p ON a.packageId_zjp = p.packageId_zjp
+WHERE
+    a.appointmentId_zjp =#{appointmentId_zjp};
+    </select>
+</mapper>

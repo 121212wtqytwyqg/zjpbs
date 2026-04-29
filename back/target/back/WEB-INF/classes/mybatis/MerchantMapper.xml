@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.MerchantDao">
+    <select id="selectMerchantByMerchantNameAndPwd" parameterType="com.zjp.entity.Merchant" resultType="com.zjp.entity.Merchant">
+    select * from t_merchant_zjp where merchantName_zjp=#{merchantName_zjp} and password_zjp=#{password_zjp}
+</select>
+    <insert id="addMerchant" parameterType="com.zjp.entity.Merchant">
+        insert into t_merchant_zjp(merchantName_zjp,phone_zjp,password_zjp,gender_zjp,shopName_zjp,businessLicense_zjp,province_zjp,city_zjp,district_zjp,address_zjp,description_zjp,businessHours_zjp,createdTime_zjp)
+        values (#{merchantName_zjp},#{phone_zjp},#{password_zjp},#{gender_zjp},#{shopName_zjp},#{businessLicense_zjp},#{province_zjp},#{city_zjp},#{district_zjp},#{address_zjp},#{description_zjp},#{businessHours_zjp},#{createdTime_zjp})
+    </insert>
+
+    <select id="selectMerchantByMerchantName" parameterType="String" resultType="com.zjp.entity.Merchant">
+    select * from t_merchant_zjp where merchantName_zjp=#{merchantName_zjp}
+</select>
+
+    <select id="selectMerchantByPhone" parameterType="String" resultType="com.zjp.entity.Merchant">
+    select * from t_merchant_zjp where phone_zjp=#{phone_zjp}
+</select>
+
+    <update id="updateMerchantImageUrl" parameterType="com.zjp.entity.Merchant">
+        update t_merchant_zjp set avatarUrl_zjp=#{avatarUrl_zjp} where merchantId_zjp=#{merchantId_zjp}
+    </update>
+
+    <select id="getMerchantImageUrl" parameterType="long" resultType="string">
+        select avatarUrl_zjp from
+        t_merchant_zjp where merchantId_zjp=#{merchantId_zjp}
+    </select>
+    <select id="getMerchantbusinessLicenseUrl" parameterType="long" resultType="string">
+        select businessLicense_zjp from
+        t_merchant_zjp where merchantId_zjp=#{merchantId_zjp}
+    </select>
+
+    <select id="selectByMerchantId" parameterType="long" resultType="com.zjp.entity.Package">
+    SELECT * FROM t_packages_zjp
+    WHERE merchantId_zjp = #{merchantId_zjp}
+</select>
+
+    <select id="getMerchantById" parameterType="long" resultType="com.zjp.entity.Merchant">
+        select * from
+        t_merchant_zjp where merchantId_zjp=#{merchantId_zjp}
+    </select>
+
+    <select id="selectAllUser" resultType="com.zjp.entity.User">
+        select *from t_user_zjp
+    </select>
+
+
+    <select id="getMerchantByPackageId" parameterType="long" resultType="com.zjp.entity.Merchant">
+        SELECT m.*
+FROM t_packages_zjp p
+JOIN t_merchant_zjp m ON p.merchantId_zjp = m.merchantId_zjp
+WHERE p.packageId_zjp =#{packageId_zjp};
+    </select>
+
+    <update id="updateMerchant" parameterType="com.zjp.entity.Merchant">
+        UPDATE t_merchant_zjp
+    SET
+        merchantName_zjp = #{merchantName_zjp},
+        phone_zjp=#{phone_zjp},
+        gender_zjp = #{gender_zjp},
+        shopName_zjp = #{shopName_zjp},
+        province_zjp = #{province_zjp},
+        city_zjp = #{city_zjp},
+        district_zjp = #{district_zjp},
+        address_zjp = #{address_zjp},
+        businessHours_zjp = #{businessHours_zjp},
+        description_zjp = #{description_zjp},
+        businessLicense_zjp = #{businessLicense_zjp},
+        status_zjp=#{status_zjp}
+    WHERE merchantId_zjp = #{merchantId_zjp}
+    </update>
+
+    <update id="updateMerchantPassword" parameterType="map">
+         UPDATE t_merchant_zjp
+    SET
+        password_zjp = #{newPassword}
+    WHERE
+        merchantId_zjp = #{merchantId}
+    </update>
+</mapper>

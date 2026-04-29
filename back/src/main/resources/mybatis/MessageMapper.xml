@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zjp.dao.MessageDao">
+
+    <select id="selectAllMessagesByMerchantId" parameterType="long" resultType="com.zjp.entity.Messages">
+    SELECT * FROM t_message_zjp
+    WHERE (senderId_zjp = #{senderId_zjp} AND senderType_zjp = 'merchant')
+       OR (receiverId_zjp = #{senderId_zjp} AND receiverType_zjp = 'merchant')
+    ORDER BY createdTime_zjp ASC
+</select>
+
+    <select id="selectAllMessagesByUserId" parameterType="long" resultType="com.zjp.entity.Messages">
+    SELECT * FROM t_message_zjp
+    WHERE (senderId_zjp = #{senderId_zjp} AND senderType_zjp = 'user')
+       OR (receiverId_zjp = #{senderId_zjp} AND receiverType_zjp = 'user')
+    ORDER BY createdTime_zjp ASC
+</select>
+
+    <select id="selectMessagesBetween" resultType="com.zjp.entity.Messages">
+    SELECT * FROM t_message_zjp
+    WHERE
+        (
+            (senderId_zjp = #{senderId} AND receiverId_zjp = #{receiverId}
+             AND senderType_zjp = #{senderType} AND receiverType_zjp = #{receiverType})
+            OR
+            (senderId_zjp = #{receiverId} AND receiverId_zjp = #{senderId}
+             AND senderType_zjp = #{receiverType} AND receiverType_zjp = #{senderType})
+        )
+    ORDER BY createdTime_zjp ASC
+</select>
+
+  <insert id="insertMessage" parameterType="com.zjp.entity.Messages">
+      insert into t_message_zjp  (
+        senderId_zjp, senderType_zjp, receiverId_zjp,
+        receiverType_zjp,message_zjp, isRead_zjp
+    ) VALUES (
+        #{senderId_zjp}, #{senderType_zjp}, #{receiverId_zjp},
+        #{receiverType_zjp},#{message_zjp}, #{isRead_zjp}
+    )
+  </insert>
+
+    <update id="updateMessagesAsRead">
+    UPDATE t_message_zjp
+    SET isRead_zjp = 1
+    WHERE senderId_zjp = #{senderId}
+    AND senderType_zjp = #{senderType}
+    AND receiverId_zjp = #{receiverId}
+    AND receiverType_zjp = #{receiverType}
+    AND isRead_zjp = 0
+</update>
+
+    <select id="selectMerchantsByUserId" resultType="com.zjp.entity.Merchant">
+       SELECT DISTINCT m.*
+FROM t_merchant_zjp m
+INNER JOIN t_message_zjp msg ON (
+    (msg.senderId_zjp = m.merchantId_zjp AND msg.senderType_zjp = 'merchant'
+     AND msg.receiverId_zjp =#{userId} AND msg.receiverType_zjp = 'user')
+    OR
+    (msg.receiverId_zjp = m.merchantId_zjp AND msg.receiverType_zjp = 'merchant'
+     AND msg.senderId_zjp = #{userId} AND msg.senderType_zjp = 'user')
+)
+ORDER BY msg.createdTime_zjp;
+    </select>
+
+    <select id="selectUsersByMerchantId" resultType="com.zjp.entity.User">
+       SELECT DISTINCT u.*
+FROM t_user_zjp u
+INNER JOIN t_message_zjp msg ON (
+    (msg.senderId_zjp = u.userId_zjp AND msg.senderType_zjp = 'user'
+     AND msg.receiverId_zjp = #{merchantId} AND msg.receiverType_zjp = 'merchant')
+    OR
+    (msg.receiverId_zjp = u.userId_zjp AND msg.receiverType_zjp = 'user'
+     AND msg.senderId_zjp = #{merchantId} AND msg.senderType_zjp = 'merchant')
+)
+ORDER BY msg.createdTime_zjp;
+    </select>
+
+</mapper>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zjp.dao.UserDao">
+    <select id="selectUserByUserNameAndPwd" parameterType="com.zjp.entity.User" resultType="com.zjp.entity.User">
+    select * from t_user_zjp where userName_zjp=#{userName_zjp} and password_zjp=#{password_zjp}
+</select>
+    <insert id="addUser" parameterType="com.zjp.entity.User">
+        insert into t_user_zjp(userName_zjp,phone_zjp,password_zjp,gender_zjp,createdTime_zjp)
+        values (#{userName_zjp},#{phone_zjp},#{password_zjp},#{gender_zjp},#{createdTime_zjp})
+    </insert>
+
+    <select id="selectUserByUserName" parameterType="String" resultType="com.zjp.entity.User">
+    select * from t_user_zjp where userName_zjp=#{userName_zjp}
+</select>
+
+    <select id="selectUserByPhone" parameterType="String" resultType="com.zjp.entity.User">
+    select * from t_user_zjp where phone_zjp=#{phone_zjp}
+</select>
+
+    <update id="updateUserImageUrl" parameterType="com.zjp.entity.User">
+        update t_user_zjp set avatarUrl_zjp=#{avatarUrl_zjp} where userId_zjp=#{userId_zjp}
+    </update>
+
+    <select id="selectAllPackage" resultType="com.zjp.entity.Package">
+       SELECT p.* FROM  t_packages_zjp p JOIN t_merchant_zjp m ON p.merchantId_zjp = m.merchantId_zjp
+        WHERE p.status_zjp = '上架'AND m.status_zjp = '审核通过'ORDER BY  p.createdTime_zjp DESC;
+    </select>
+
+    <select id="getUserById" resultType="com.zjp.entity.User" parameterType="long">
+        select * from t_user_zjp where userId_zjp=#{userId_zjp}
+    </select>
+
+    <update id="updateById" parameterType="com.zjp.entity.User">
+        UPDATE t_user_zjp
+        SET
+        userName_zjp = #{userName_zjp},
+        gender_zjp = #{gender_zjp},
+        phone_zjp = #{phone_zjp}
+        <if test="password_zjp != null and password_zjp != ''">
+            , password_zjp = #{password_zjp}
+        </if>
+        WHERE userId_zjp = #{userId_zjp}
+    </update>
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <settings>
+        <setting name="lazyLoadingEnabled" value="true"/>
+        <setting name="aggressiveLazyLoading" value="false"/>
+    </settings>
+    <!--告诉Mybatis去哪里找映射文件-->
+    <mappers>
+        <mapper resource="mybatis/UserMapper.xml"/>
+        <mapper resource="mybatis/MerchantMapper.xml"/>
+        <mapper resource="mybatis/AdminMapper.xml"/>
+        <mapper resource="mybatis/StyleMapper.xml"/>
+        <mapper resource="mybatis/PackageMapper.xml"/>
+        <mapper resource="mybatis/AppointmentMapper.xml"/>
+        <mapper resource="mybatis/PhotosMapper.xml"/>
+        <mapper resource="mybatis/MessageMapper.xml"/>
+        <mapper resource="mybatis/ReviewsMapper.xml"/>
+        <mapper resource="mybatis/CreditMapper.xml"/>
+    </mappers>
+</configuration>
